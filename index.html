@@ -952,6 +952,7 @@ function scrollToSection(sectionId) {
         <a href="#about">About</a>
         <a href="#services">Services</a>
         <a href="#projects">Recent Projects</a>
+        <a href="#reviews">Reviews</a>
         <a href="#contact">Contact Us</a>
     </div>
 </div>
@@ -1343,11 +1344,10 @@ function scrollToSection(sectionId) {
                 and reasonable, they walked me through the
                 process, and are the kindest young men
                 I’ve ever met! 10 stars!!
-                (Before and after photos attached)
             </p>
 
             <div class="review-project">
-                Roofing &amp; Exterior Renovation
+                Roofing &amp; Exterior Renovation 
             </div>
 
         </article>
@@ -1647,6 +1647,30 @@ document.addEventListener("DOMContentLoaded", () => {
     filterProjects("decking");
 });
 </script>
+
+<script>
+
+function scrollReviews(direction) {
+
+    const track = document.getElementById("reviews-track");
+    const card = track.querySelector(".review-card");
+
+    if (!card) return;
+
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 20;
+    const scrollAmount = card.getBoundingClientRect().width + gap;
+
+    track.scrollBy({
+        left: direction * scrollAmount,
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+            ? "auto"
+            : "smooth"
+    });
+
+}
+
+</script>
+
 
 </body>
 </html>
