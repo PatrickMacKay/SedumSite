@@ -665,6 +665,229 @@ button:hover {
 
     
 }
+
+/* =========================
+   CUSTOMER REVIEWS
+   ========================= */
+
+.reviews {
+    background: rgba(255,255,255,0.15);
+}
+
+.reviews-intro {
+    max-width: 760px;
+    line-height: 1.6;
+    margin: -5px 0 24px;
+    color: #5f5a55;
+}
+
+.reviews-header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    color: #5f5a55;
+}
+
+.google-logo {
+    font-size: 25px;
+    font-weight: 600;
+    letter-spacing: -1.5px;
+}
+
+.review-controls {
+    display: flex;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.review-controls button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid rgba(0,0,0,0.15);
+    border-radius: 50%;
+    background: rgba(255,255,255,0.5);
+    color: #2F2621;
+    transition: 0.2s ease;
+}
+
+.review-controls button:hover {
+    background: #6E7A4F;
+    color: white;
+}
+
+.reviews-track {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    padding: 5px 0 12px;
+}
+
+.reviews-track::-webkit-scrollbar {
+    display: none;
+}
+
+.review-card {
+    flex: 0 0 calc((100% - 40px) / 3);
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    scroll-snap-align: start;
+
+    padding: 24px;
+    background: rgba(255,255,255,0.6);
+    border: 1px solid rgba(0,0,0,0.12);
+    border-radius: 8px;
+
+    transition: 0.25s ease;
+}
+
+.review-card:hover {
+    background: rgba(255,255,255,0.9);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.06);
+}
+
+.review-person {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.review-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+
+    border-radius: 50%;
+    background: #6E7A4F;
+    color: white;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.review-person strong {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.review-person span {
+    display: block;
+    color: #777;
+    font-size: 12px;
+}
+
+.review-stars {
+    color: #B58A30;
+    font-size: 19px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.review-text {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #2F2621;
+    margin-bottom: 20px;
+}
+
+.review-project {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid rgba(0,0,0,0.1);
+
+    font-size: 12px;
+    color: #6E7A4F;
+    font-weight: 600;
+}
+
+.reviews-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.review-button {
+    display: inline-block;
+    padding: 10px 18px;
+    border: 1px solid #6E7A4F;
+    border-radius: 4px;
+
+    color: #2F2621;
+    text-decoration: none;
+    font-size: 14px;
+
+    transition: 0.25s ease;
+}
+
+.review-button:hover {
+    background: #6E7A4F;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Tablet */
+
+@media (max-width: 1200px) {
+    .review-card {
+        flex-basis: calc((100% - 20px) / 2);
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .reviews {
+        padding: 30px 20px;
+    }
+
+    .review-card {
+        flex-basis: 100%;
+        padding: 20px;
+    }
+
+    .reviews-actions {
+        flex-direction: column;
+    }
+
+    .review-button {
+        text-align: center;
+    }
+
+    .reviews-header {
+        gap: 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reviews-track {
+        scroll-behavior: auto;
+    }
+
+    .review-card,
+    .review-button {
+        transition: none;
+        transform: none;
+    }
+}
+
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-K3VD4QBLHH">
@@ -1078,6 +1301,180 @@ function scrollToSection(sectionId) {
         </div>
     </div>
 </section>
+
+<section id="reviews" class="section reviews">
+
+    <h2>What Our Clients Say</h2>
+
+    <p class="reviews-intro">
+        Hear from some of the homeowners we've had
+        the pleasure of working with.
+    </p>
+
+    <div class="reviews-header">
+        <span class="google-logo">
+            <span style="color:#4285F4">G</span><span style="color:#EA4335">o</span><span style="color:#FBBC05">o</span><span style="color:#4285F4">g</span><span style="color:#34A853">l</span><span style="color:#EA4335">e</span>
+        </span>
+        <span>Customer Reviews</span>
+
+        <div class="review-controls">
+            <button type="button" onclick="scrollReviews(-1)" aria-label="Previous review">&#10094;</button>
+            <button type="button" onclick="scrollReviews(1)" aria-label="Next review">&#10095;</button>
+        </div>
+    </div>
+
+    <div class="reviews-track" id="reviews-track">
+
+        <!-- Leigh Wills -->
+        <article class="review-card">
+
+            <div class="review-person">
+                <div class="review-avatar">LW</div>
+                <div>
+                    <strong>Leigh Wills</strong>
+                    <span>Google Local Guide</span>
+                </div>
+            </div>
+
+            <p class="review-text">
+                Sedum renovated my house earlier this year
+                (tore down a chimney, roofed over it, and put
+                a window in). Their prices are competitive
+                and reasonable, they walked me through the
+                process, and are the kindest young men
+                I’ve ever met! 10 stars!!
+                (Before and after photos attached)
+            </p>
+
+            <div class="review-project">
+                Roofing &amp; Exterior Renovation
+            </div>
+
+        </article>
+
+        <!-- Paula Arab -->
+        <article class="review-card">
+
+            <div class="review-person">
+                <div class="review-avatar">PA</div>
+                <div>
+                    <strong>Paula Arab</strong>
+                    <span>Google Review</span>
+                </div>
+            </div>
+
+            <p class="review-text">
+                Hired to replace front porch deck.
+                They did a great job and finished it
+                in the time they had said they would.
+                Always kept me up to date as to when
+                they are coming and what they are doing.
+                They even showed up in the pouring rain
+                to make sure work done on time. Very
+                respectful and would clean up any mess everyday.
+            </p>
+
+            <div class="review-project">
+                Porch &amp; Deck Replacement
+            </div>
+
+        </article>
+
+        <!-- Susan MacCready -->
+        <article class="review-card">
+
+            <div class="review-person">
+                <div class="review-avatar">SM</div>
+                <div>
+                    <strong>Susan MacCready</strong>
+                    <span>Google Local Guide</span>
+                </div>
+            </div>
+
+            <p class="review-text">
+                Sedum did three separate jobs for us.
+                They aerated our lawn, replaced the whole
+                roof on our shed and they installed a lovely
+                flagstone pathway for us. I highly recommend
+                them, reasonable rates, clean up the site
+                really well and are super nice and such
+                respectful guys, they can do anything!
+                Would have them back in a heartbeat!
+            </p>
+
+            <div class="review-project">
+                Landscaping &amp; Roofing
+            </div>
+
+        </article>
+
+        <!-- Maddy Schropp -->
+        <article class="review-card">
+
+            <div class="review-person">
+                <div class="review-avatar">MS</div>
+                <div>
+                    <strong>Maddy Schropp</strong>
+                    <span>Google Review</span>
+                </div>
+            </div>
+
+            <p class="review-text">
+                They re-did the tile in my bathroom
+                and its exactly what I wanted and looks
+                perfect. Thank-you, you guys are the best.
+            </p>
+
+            <div class="review-project">
+                Bathroom Renovation
+            </div>
+
+        </article>
+
+        <!-- Faye Teeuwen -->
+        <article class="review-card">
+
+            <div class="review-person">
+                <div class="review-avatar">FT</div>
+                <div>
+                    <strong>Faye Teeuwen</strong>
+                    <span>Google Local Guide</span>
+                </div>
+            </div>
+
+            <p class="review-text">
+                Very happy with the quote and job!
+                Would purchase services from them again
+            </p>
+
+            <div class="review-project">
+                Home Improvement
+            </div>
+
+        </article>
+
+    </div>
+
+    <div class="reviews-actions">
+
+        <a href="https://www.google.com/maps/search/?api=1&query=Sedum+Sustainable+Design+Solutions+Halifax"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="review-button">
+            Read All Reviews
+        </a>
+
+        <a href="https://g.page/r/CW670poijkxLEAI/review"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="review-button">
+            Leave Us a Review
+        </a>
+
+    </div>
+
+</section>
+
 
     <section id = "about" class="section about">
         <div class="about-intro">
