@@ -20,13 +20,12 @@ body {
     color: #2F2621;
 }
 
-/* --- LAYOUT --- */
+
 
 .container {
     display: flex;
 }
 
-/* --- SIDEBAR --- */
 
 .sidebar {
     width: 200px;
@@ -58,7 +57,6 @@ body {
     display: block;
 }
 
-/* --- NAV --- */
 
 .nav {
     margin-top: 40px;
@@ -100,14 +98,12 @@ nav a {
     color: #333;
 }
 
-/* --- MAIN --- */
 
 .main {
     margin-left: 200px;
     width: calc(100% - 200px);
 }
 
-/* --- HERO --- */
 .hero {
     position: relative;
     height: 75vh;
@@ -128,16 +124,17 @@ nav a {
     transform: scale(1.03);
 }
 
-/* gradient overlay for cohesion */
 .hero::after {
     content: "";
     position: absolute;
     inset: 0;
+    pointer-events: none;
 }
 
-/* HERO TEXT */
+
 .hero-text {
     position: absolute;
+    z-index: 2;
     bottom: 60px;
     left: 40px;
 
@@ -154,13 +151,32 @@ nav a {
     border-radius: 5px;
 }
 
-/* --- SECTIONS --- */
+.hero-text h1 {
+    font-size: clamp(24px, 3vw, 38px);
+    line-height: 1.15;
+    margin-bottom: 8px;
+}
+.hero-text p { margin-bottom: 14px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.hero-actions a {
+    display: inline-block;
+    padding: 9px 14px;
+    border: 1px solid #2F2621;
+    border-radius: 4px;
+    color: #2F2621;
+    text-decoration: none;
+    font-size: 14px;
+    transition: background 0.2s, color 0.2s;
+}
+.hero-actions a:hover { background: #2F2621; color: #fff; }
+
+
 
 .section {
     padding: 40px 40px;
 }
 
-/* --- ABOUT --- */
+
 
 .about {
     display: block;
@@ -213,20 +229,27 @@ nav a {
     font-weight: 600;
 }
 
-/* --- SERVICES --- */
+.service-discuss {
+    display: inline-block;
+    margin-top: 8px;
+    color: #2F2621;
+    text-decoration: none;
+    font-size: 13px;
+}
+.service-discuss:hover { text-decoration: underline; }
+
+
 
 .services h2 {
     margin-bottom: 40px;
 }
 
-/* GRID */
 .services-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 30px;
 }
 
-/* CARD */
 .service-card {
     background: rgba(255,255,255,0.5);
     padding: 20px;
@@ -235,7 +258,6 @@ nav a {
     transition: 0.25s ease;
 }
 
-/* IMAGE */
 .service-card img {
     width: 100%;
     height: 180px;
@@ -250,7 +272,6 @@ nav a {
         sepia(0.08);
 }
 
-/* TEXT */
 .service-card h3 {
     margin-bottom: 10px;
 }
@@ -260,7 +281,6 @@ nav a {
     line-height: 1.5;
 }
 
-/* HOVER */
 .service-card:hover {
     transform: translateY(-6px);
     background: rgba(255,255,255,0.75);
@@ -271,7 +291,6 @@ nav a {
     --muted: #666;
 }
 
-/* RECENT PROJECTS */
 .projects {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -315,7 +334,127 @@ nav a {
     line-height: 1.5;
 }
 
-/* FADE */
+
+.project-intro {
+    max-width: 760px;
+    line-height: 1.6;
+    margin: -5px 0 24px;
+    color: #5f5a55;
+}
+.project-categories {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+    margin: 24px 0 34px;
+}
+.project-category {
+    position: relative;
+    min-height: 175px;
+    overflow: hidden;
+    border: 0;
+    border-radius: 8px;
+    padding: 0;
+    background: #2F2621;
+    cursor: pointer;
+    text-align: left;
+    isolation: isolate;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+}
+.project-category::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0.02) 15%, rgba(0,0,0,0.72) 100%);
+    transition: background 0.25s ease;
+}
+.project-category img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+}
+.project-category span {
+    position: absolute;
+    z-index: 1;
+    left: 16px;
+    bottom: 15px;
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.45);
+}
+.project-category:hover img,
+.project-category:focus-visible img {
+    transform: scale(1.06);
+}
+.project-category:hover,
+.project-category:focus-visible {
+    outline: 3px solid #6E7A4F;
+    outline-offset: 2px;
+}
+.project-category.active {
+    outline: 3px solid #6E7A4F;
+    outline-offset: 2px;
+}
+.project-filter-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    border-top: 1px solid rgba(0,0,0,0.15);
+    padding-top: 24px;
+    margin-top: 8px;
+}
+.project-filter-bar h3 {
+    font-size: 1.35rem;
+    font-weight: 600;
+}
+.project-filter-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.project-filter-label {
+    color: #6E7A4F;
+    font-size: 0.9rem;
+}
+.project-reset {
+    border: 1px solid rgba(0,0,0,0.2);
+    border-radius: 4px;
+    background: transparent;
+    color: #2F2621;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+.project-reset:hover {
+    background: rgba(255,255,255,0.7);
+}
+.proj-card[hidden] {
+    display: none !important;
+}
+@media (max-width: 1100px) {
+    .project-categories {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+@media (max-width: 600px) {
+    .project-categories {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+    .project-category {
+        min-height: 145px;
+    }
+    .project-filter-bar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+
 .fade {
     opacity: 0;
     transform: translateY(10px);
@@ -336,14 +475,14 @@ nav a {
 }
 
 
-/* SURVEY SECTION */
+
 .survey {
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
-/* BOX */
+
 .survey-box {
     text-align: center;
     max-width: 100%;
@@ -355,13 +494,12 @@ nav a {
     border-left: 4px solid #6E7A4F;
 }
 
-/* TEXT */
+
 .survey-box p {
     margin: 20px 0;
     line-height: 1.6;
 }
 
-/* BUTTON */
 .survey-button {
     display: inline-block;
     padding: 12px 24px;
@@ -384,10 +522,31 @@ nav a {
 .survey-box:hover {
     transform: translateY(-3px);
 }
-/* --- CONTACT --- */
 
 .contact {
     margin-top: 60px;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 28px;
+    align-items: stretch;
+}
+
+.contact-panel {
+    background: rgba(255,255,255,0.48);
+    padding: 24px;
+    border-radius: 8px;
+}
+
+.contact-details {
+    line-height: 1.8;
+    color: #5f5a55;
+}
+
+.contact-details strong {
+    color: #2F2621;
 }
 
 form {
@@ -400,7 +559,14 @@ input, textarea {
     margin-bottom: 15px;
     padding: 12px;
     border: 1px solid rgba(0,0,0,0.2);
-    background: transparent;
+    background: rgba(255,255,255,0.55);
+    border-radius: 4px;
+    font: inherit;
+}
+
+textarea {
+    min-height: 140px;
+    resize: vertical;
 }
 
 button {
@@ -415,7 +581,6 @@ button:hover {
     background: #6E7A4F;
 }
 
-/* --- BANNER SECTION --- */
 .banner-section {
     text-align: center;
     background: rgba(255,255,255,0.3);
@@ -429,7 +594,6 @@ button:hover {
     display: block;
 }
 
-/* HAMBURGER (hidden on desktop) */
 .hamburger {
     display: none;
     font-size: 28px;
@@ -439,7 +603,6 @@ button:hover {
 
 @media (max-width: 900px) {
 
-    /* Hide sidebar container visually */
     html{
         scroll-padding-top: 80px;
     }
@@ -462,19 +625,16 @@ button:hover {
         gap: 8px;
     }
 
-    /* Hide nav completely */
     .nav {
         display: none;
     }
 
 
-    /* Fix main layout */
     .main {
         margin-left: 0;
         width: 100%;
     }
 
-    /* HERO TEXT BELOW IMAGE */
     .hero {
         height: auto;
     }
@@ -494,7 +654,6 @@ button:hover {
         justify-self: center;
     }
     
-    /* GRID */
     .services-grid {
         display: grid;
         grid-template-columns: repeat(1, 1fr);
@@ -526,17 +685,19 @@ function toggleMenu() {
 }
 </script>
 <script>
-function scrollToContact() {
-    document.getElementById("contact").scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-    });
+function scrollToSection(sectionId) {
+    const target = document.getElementById(sectionId);
+    if (target) {
+        target.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    }
 }
 </script>
 <body>
     <header class="navbar">
     <div class="container">
-        <!-- Logo on the left -->
 
         <div class="logo">
             SEDUM
@@ -544,7 +705,6 @@ function scrollToContact() {
             <span class="logo2">SOLUTIONS</span>
         </div>
 
-        <!-- Navigation links -->
         <nav>
             <a href="#hero">Mission</a>
             <a href="#about">About</a>
@@ -556,7 +716,7 @@ function scrollToContact() {
 
 <div class="container">
 
-<!-- SIDEBAR -->
+
 <div class="sidebar">
     <div class="logo">
         SEDUM
@@ -573,17 +733,26 @@ function scrollToContact() {
     </div>
 </div>
 
-
-<!-- MAIN -->
 <div class="main">
 
-    <!-- HERO -->
+
     <section id="hero" class="hero">
     <img src="sedum_images/hero_image.JPG" alt="">
 
 
     <div class="hero-text">
-        Bridging the gap between quality, affordability, and sustainability on each and every project.
+        <h1>Let's Build Something Better.</h1>
+        <p>Bridging the gap between quality, affordability, and sustainability on each and every project.</p>
+        <div class="hero-actions">
+        <a href="#contact"
+        onclick="scrollToSection('contact'); return false;"
+        style="display:inline-block; background-color:#6E7A4F; color:#fff; border:1px solid #6E7A4F; padding:9px 14px; border-radius:4px; text-decoration:none; font-size:14px; transition:background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;"
+        onmouseover="this.style.backgroundColor='#56613D'; this.style.borderColor='#56613D'; this.style.transform='translateY(-2px)'; this.style.boxShadow='0 4px 10px rgba(0,0,0,0.15)'"
+        onmouseout="this.style.backgroundColor='#6E7A4F'; this.style.borderColor='#6E7A4F'; this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+        Request a Project Quote
+        </a>
+    <a href="#projects" onclick="scrollToSection('projects'); return false;">Explore Our Work</a>
+        </div>
     </div>
 <!--    <div class="hero-text">
         Housing is a fundamental human right. 
@@ -595,7 +764,321 @@ function scrollToContact() {
     </div> -->
 </section>
 
-    <!-- ABOUT -->
+
+
+<section id = "services" class="section services">
+
+    <h2>Services</h2>
+
+    <p>
+        Welcome to your one-stop shop for all of your project needs. We are here to help you navigate the maze of permitting, 
+        locating and sourcing materials and land, and designing and building your life-focused future. From small weekend projects
+        to large scale renovations and builds, you can trust us and our team of experts to find you a sustainable solution, without breaking the bank.
+    </p>
+    <br>
+    <br>
+
+
+    <div class="services-grid">
+
+        <div class="service-card" onclick="scrollToSection('contact')">
+                <h3>Custom Builds</h3>
+                <p>
+                    Affordable project based design and development.
+                </p>
+            <a href="#contact" class="service-discuss">Discuss your project →</a>
+        </div>
+
+        <div class="service-card" onclick="scrollToSection('contact')">
+            <h3>Renovations</h3>
+            <p>
+                Bespoke restoration and home improvement.
+            </p>
+            <a href="#contact" class="service-discuss">Discuss your project →</a>
+        </div>
+
+
+
+        <div class="service-card" onclick="scrollToSection('contact')">
+            <h3>Landscaping</h3>
+            <p>
+                Design and implementation of sustainable landscape solutions.
+            </p>
+            <a href="#contact" class="service-discuss">Discuss your project →</a>
+        </div>
+        <div class="service-card" onclick="scrollToSection('contact')">
+            <h3>Guidance</h3>
+            <p>
+                Permitting and design consultation.
+            </p>
+            <a href="#contact" class="service-discuss">Discuss your project →</a>
+        </div>
+        <div class="service-card" onclick="scrollToSection('contact')">
+            <h3>Community</h3>
+            <p>
+                Connecting homeowners to resources and local experts.
+            </p>
+            <a href="#contact" class="service-discuss">Discuss your project →</a>
+        </div>
+
+        
+        <div class="service-card" onclick="scrollToSection('contact')">
+            <h3>And More!</h3>
+            <p>
+                No problem too big, no job too small!
+            </p>
+            <a href="#contact" class="service-discuss">Discuss your project →</a>
+        </div>
+
+    </div>
+</section>
+
+<section id="projects" class="section fade">
+    <h2>Recent Projects</h2>
+    <p class="project-intro">
+        Explore some of our recent work across outdoor and indoor spaces.
+        Choose a category to see projects in that area.
+    </p>
+
+    <div class="project-categories" aria-label="Filter projects by category">
+        <button class="project-category" type="button" data-filter="decking" aria-pressed="false">
+            <img src="sedum_images/micah/deck_done.JPEG" alt="" loading="lazy">
+            <span>Decking</span>
+        </button>
+        <button class="project-category" type="button" data-filter="roofing" aria-pressed="false">
+            <img src="sedum_images/steve_roof/done2.JPG" alt="" loading="lazy">
+            <span>Roofing</span>
+        </button>
+        <button class="project-category" type="button" data-filter="landscape" aria-pressed="false">
+            <img src="sedum_images/stone_path/finished1.jpeg" alt="" loading="lazy">
+            <span>Landscape</span>
+        </button>
+        <button class="project-category" type="button" data-filter="structures" aria-pressed="false">
+            <img src="sedum_images/cabin/cabin_1030.JPEG" alt="" loading="lazy">
+            <span>Structures</span>
+        </button>
+        <button class="project-category" type="button" data-filter="interior" aria-pressed="false">
+            <img src="sedum_images/gail/gail.JPEG" alt="" loading="lazy">
+            <span>Interior</span>
+        </button>
+    </div>
+
+    <div class="project-filter-bar">
+        <h3 id="project-list-heading">All Projects</h3>
+        <div class="project-filter-controls">
+            <span class="project-filter-label" id="project-count" aria-live="polite">15 projects</span>
+            <button class="project-reset" id="show-all-projects" type="button">Show all</button>
+        </div>
+    </div>
+
+    <div class="projects">
+
+        <div class="proj-card" data-category="structures">
+            <a href="cabin_projectsheet.html">
+                <img src="sedum_images/cabin/cabin_1030.JPEG" alt="cabin project">
+            </a>
+
+            <div class="proj-content">
+                <strong>
+                    <a href="cabin_projectsheet.html" style="text-decoration:none; color:inherit;">
+                        A-Frame Cabin
+                    </a>
+                </strong>
+            </div>
+        </div>
+
+        <div class="proj-card" data-category="interior">
+            <a href="gail_projectsheet.html">
+                <img src="sedum_images/gail/gail.JPEG" alt="yard redo project">
+            </a>
+
+            <div class="proj-content">
+                <strong>
+                    <a href="gail_projectsheet.html" style="text-decoration:none; color:inherit;">
+                        Interior Renovation
+                    </a>
+                </strong>
+            </div>
+        </div>
+
+
+        <div class="proj-card" data-category="decking">
+            <a href="micah_projectsheet.html">
+                <img src="sedum_images/micah/deck_done.JPEG" alt="micah project">
+            </a>
+
+            <div class="proj-content">
+                <strong>
+                    <a href="micah_projectsheet.html" style="text-decoration:none; color:inherit;">
+                        Multi Level Deck and Pergola Build
+                    </a>
+                </strong>
+            </div>
+        </div>
+
+        <div class="proj-card" data-category="landscape">
+            <a href="project_sheets/terry_yard_projectsheet.html">
+                <img src="sedum_images/terry_yard/tyard2.jpeg" alt="yard redo project">
+            </a>
+
+            <div class="proj-content">
+                <strong>
+                    <a href="project_sheets/terry_yard_projectsheet.html" style="text-decoration:none; color:inherit;">
+                        Yard Landscape & Build
+                    </a>
+                </strong>
+            </div>
+        </div>
+
+
+  
+        <div class="proj-card" data-category="landscape">
+            <a href="project_sheets/stone_path_projectsheet.html">
+                <img src="sedum_images/stone_path/finished1.jpeg" alt="Stone path project">
+            </a>
+
+            <div class="proj-content">
+                <strong>
+                    <a href="project_sheets/stone_path_projectsheet.html" style="text-decoration:none; color:inherit;">
+                        Stone Path Installation
+                    </a>
+                </strong>
+            </div>
+        </div>
+
+        <div class="proj-card" data-category="decking">
+            <a href="project_sheets/ambrose_bbq_projectsheet.html">
+                <img src="sedum_images/ambrose_bbq/fin (3).jpeg" alt="BBQ project">
+            </a>
+
+            <div class="proj-content">
+                <strong>
+                    <a href="project_sheets/ambrose_bbq_projectsheet.html" style="text-decoration:none; color:inherit;">
+                        BBQ Platform Build
+                    </a>
+                </strong>
+            </div>
+        </div>
+
+        <div class="proj-card" data-category="roofing">
+            <a href="project_sheets/leigh_window_projectsheet.html">
+                <img src="sedum_images/leigh_window/fin (3).jpeg" alt="Window project">
+            </a>
+
+            <div class="proj-content">
+                <strong>
+                    <a href="project_sheets/leigh_window_projectsheet.html" style="text-decoration:none; color:inherit;">
+                        Chimney Demo & Window Installation
+                    </a>
+                </strong>
+            </div>
+        </div>
+
+                <div class="proj-card" data-category="landscape">
+            <a href="project_sheets/ambrose_landing_projectsheet.html">
+                <img src="sedum_images/ambrose_landing/fin (2).jpeg" alt="Landing project">
+            </a>
+
+            <div class="proj-content">
+                <strong>
+                    <a href="project_sheets/ambrose_landing_projectsheet.html" style="text-decoration:none; color:inherit;">
+                        Landing Build
+                    </a>
+                </strong>
+            </div>
+        </div>
+
+
+          <div class="proj-card" data-category="structures">
+            <a href="project_sheets/ambrose_slide_projectsheet.html">
+                <img src="sedum_images/ambrose_slide/fin (1).jpeg" alt="Water slide project">
+            </a>
+
+            <div class="proj-content">
+                <strong>
+                    <a href="project_sheets/ambrose_slide_projectsheet.html" style="text-decoration:none; color:inherit;">
+                        Water Slide Build
+                    </a>
+                </strong>
+            </div>
+        </div>
+
+        <div class="proj-card" data-category="roofing">
+            <a href="steveroof_projectsheet.html">
+                <img src="sedum_images/nickatnight.JPEG" alt="Roof project">
+            </a>
+
+            <div class="proj-content">
+                <strong>
+                    <a href="steveroof_projectsheet.html" style="text-decoration:none; color:inherit;">
+                        Re-Shingling a Roof
+                    </a>
+                </strong>
+            </div>
+        </div>
+
+        <div class="proj-card" data-category="decking">
+            <a href="Tom_backdeck_projectsheet.html">
+                <img src="sedum_images/back_deck.JPEG" alt="Back deck rebuild">
+            </a>
+
+            <div class="proj-content">
+                <strong>
+                    <a href="Tom_backdeck_projectsheet.html" style="text-decoration:none; color:inherit;">
+                        Back Steps Demo and Rebuild
+                    </a>
+                </strong>
+            </div>
+        </div>
+
+        <div class="proj-card" data-category="decking">
+            <a href="Tom_frontdeck_projectsheet.html">
+                <img src="sedum_images/front_deck.JPEG" alt="Front patio rebuild">
+            </a>
+
+            <div class="proj-content">
+                <strong>
+                    <a href="Tom_frontdeck_projectsheet.html" style="text-decoration:none; color:inherit;">
+                        Front Patio Demo and Rebuild
+                    </a>
+                </strong>
+            </div>
+        </div>
+
+        <div class="proj-card" data-category="decking">
+            <a href="heatherfloor_projectsheet.html">
+                <img src="sedum_images/finished_1.JPEG" alt="Dance floor">
+            </a>
+
+            <div class="proj-content">
+                <strong>
+                    <a href="heatherfloor_projectsheet.html" style="text-decoration:none; color:inherit;">
+                        Custom Dance Floor
+                    </a>
+                </strong>
+
+               
+            </div>
+        </div>
+
+        <div class="proj-card" data-category="interior">
+            <a href="heatherbar_projectsheet.html">
+                <img src="sedum_images/heather1.jpg" alt="Kitchen and bar">
+            </a>
+
+            <div class="proj-content">
+                <strong>
+                    <a href="heatherbar_projectsheet.html" style="text-decoration:none; color:inherit;">
+                        Saloon-Style Kitchen and Bar
+                    </a>
+                </strong>
+
+                
+            </div>
+        </div>
+    </div>
+</section>
+
     <section id = "about" class="section about">
         <div class="about-intro">
             <h2>About Us</h2>
@@ -646,282 +1129,6 @@ function scrollToContact() {
 
     </section>
 
-<section id = "services" class="section services">
-
-    <h2>Services</h2>
-
-    <p>
-        Welcome to your one-stop shop for all of your project needs. We are here to help you navigate the maze of permitting, 
-        locating and sourcing materials and land, and designing and building your life-focused future. From small weekend projects
-        to large scale renovations and builds, you can trust us and our team of experts to find you a sustainable solution, without breaking the bank.
-    </p>
-    <br>
-    <br>
-
-
-    <div class="services-grid">
-
-        <div class="service-card" onclick="scrollToContact()">
-                <h3>Custom Builds</h3>
-                <p>
-                    Affordable project based design and development.
-                </p>
-        </div>
-
-        <div class="service-card" onclick="scrollToContact()">
-            <h3>Renovations</h3>
-            <p>
-                Bespoke restoration and home improvement.
-            </p>
-        </div>
-
-
-
-        <div class="service-card" onclick="scrollToContact()">
-            <h3>Landscaping</h3>
-            <p>
-                Design and implementation of sustainable landscape solutions.
-            </p>
-        </div>
-        <div class="service-card" onclick="scrollToContact()">
-            <h3>Guidance</h3>
-            <p>
-                Permitting and design consultation.
-            </p>
-        </div>
-        <div class="service-card" onclick="scrollToContact()">
-            <h3>Community</h3>
-            <p>
-                Connecting homeowners to resources and local experts.
-            </p>
-        </div>
-
-        
-        <div class="service-card" onclick="scrollToContact()">
-            <h3>And More!</h3>
-            <p>
-                No problem too big, no job too small!
-            </p>
-        </div>
-
-    </div>
-</section>
-
-<section id = "projects"    class="section fade">
-    <h2>Some of our Recent Projects</h2>
-
-    <div class="projects">
-
-                        <!--Cabin-->
-        <div class="proj-card">
-            <a href="cabin_projectsheet.html">
-                <img src="sedum_images/cabin/cabin_1030.JPEG" alt="cabin project">
-            </a>
-
-            <div class="proj-content">
-                <strong>
-                    <a href="cabin_projectsheet.html" style="text-decoration:none; color:inherit;">
-                        A-Frame Cabin
-                    </a>
-                </strong>
-            </div>
-        </div>
-
-                <!--gail-->
-        <div class="proj-card">
-            <a href="gail_projectsheet.html">
-                <img src="sedum_images/gail/gail.JPEG" alt="yard redo project">
-            </a>
-
-            <div class="proj-content">
-                <strong>
-                    <a href="gail_projectsheet.html" style="text-decoration:none; color:inherit;">
-                        Interior Renovation
-                    </a>
-                </strong>
-            </div>
-        </div>
-
-
-        <!--Micah-->
-        <div class="proj-card">
-            <a href="micah_projectsheet.html">
-                <img src="sedum_images/micah/deck_done.JPEG" alt="micah project">
-            </a>
-
-            <div class="proj-content">
-                <strong>
-                    <a href="micah_projectsheet.html" style="text-decoration:none; color:inherit;">
-                        Multi Level Deck and Pergola Build
-                    </a>
-                </strong>
-            </div>
-        </div>
-
-        <!--Terry yard-->
-        <div class="proj-card">
-            <a href="project_sheets/terry_yard_projectsheet.html">
-                <img src="sedum_images/terry_yard/tyard2.jpeg" alt="yard redo project">
-            </a>
-
-            <div class="proj-content">
-                <strong>
-                    <a href="project_sheets/terry_yard_projectsheet.html" style="text-decoration:none; color:inherit;">
-                        Yard Landscape & Build
-                    </a>
-                </strong>
-            </div>
-        </div>
-
-
-  
-        <div class="proj-card">
-            <a href="project_sheets/stone_path_projectsheet.html">
-                <img src="sedum_images/stone_path/finished1.jpeg" alt="Stone path project">
-            </a>
-
-            <div class="proj-content">
-                <strong>
-                    <a href="project_sheets/stone_path_projectsheet.html" style="text-decoration:none; color:inherit;">
-                        Stone Path Installation
-                    </a>
-                </strong>
-            </div>
-        </div>
-
-        <div class="proj-card">
-            <a href="project_sheets/ambrose_bbq_projectsheet.html">
-                <img src="sedum_images/ambrose_bbq/fin (3).jpeg" alt="BBQ project">
-            </a>
-
-            <div class="proj-content">
-                <strong>
-                    <a href="project_sheets/ambrose_bbq_projectsheet.html" style="text-decoration:none; color:inherit;">
-                        BBQ Platform Build
-                    </a>
-                </strong>
-            </div>
-        </div>
-
-        <div class="proj-card">
-            <a href="project_sheets/leigh_window_projectsheet.html">
-                <img src="sedum_images/leigh_window/fin (3).jpeg" alt="Window project">
-            </a>
-
-            <div class="proj-content">
-                <strong>
-                    <a href="project_sheets/leigh_window_projectsheet.html" style="text-decoration:none; color:inherit;">
-                        Chimney Demo & Window Installation
-                    </a>
-                </strong>
-            </div>
-        </div>
-
-                <div class="proj-card">
-            <a href="project_sheets/ambrose_landing_projectsheet.html">
-                <img src="sedum_images/ambrose_landing/fin (2).jpeg" alt="Landing project">
-            </a>
-
-            <div class="proj-content">
-                <strong>
-                    <a href="project_sheets/ambrose_landing_projectsheet.html" style="text-decoration:none; color:inherit;">
-                        Landing Build
-                    </a>
-                </strong>
-            </div>
-        </div>
-
-
-          <div class="proj-card">
-            <a href="project_sheets/ambrose_slide_projectsheet.html">
-                <img src="sedum_images/ambrose_slide/fin (1).jpeg" alt="Water slide project">
-            </a>
-
-            <div class="proj-content">
-                <strong>
-                    <a href="project_sheets/ambrose_slide_projectsheet.html" style="text-decoration:none; color:inherit;">
-                        Water Slide Build
-                    </a>
-                </strong>
-            </div>
-        </div>
-
-        <div class="proj-card">
-            <a href="steveroof_projectsheet.html">
-                <img src="sedum_images/nickatnight.JPEG" alt="Roof project">
-            </a>
-
-            <div class="proj-content">
-                <strong>
-                    <a href="steveroof_projectsheet.html" style="text-decoration:none; color:inherit;">
-                        Re-Shingling a Roof
-                    </a>
-                </strong>
-            </div>
-        </div>
-
-        <div class="proj-card">
-            <a href="Tom_backdeck_projectsheet.html">
-                <img src="sedum_images/back_deck.JPEG" alt="Back deck rebuild">
-            </a>
-
-            <div class="proj-content">
-                <strong>
-                    <a href="Tom_backdeck_projectsheet.html" style="text-decoration:none; color:inherit;">
-                        Back Steps Demo and Rebuild
-                    </a>
-                </strong>
-            </div>
-        </div>
-
-        <div class="proj-card">
-            <a href="Tom_frontdeck_projectsheet.html">
-                <img src="sedum_images/front_deck.JPEG" alt="Front patio rebuild">
-            </a>
-
-            <div class="proj-content">
-                <strong>
-                    <a href="Tom_frontdeck_projectsheet.html" style="text-decoration:none; color:inherit;">
-                        Front Patio Demo and Rebuild
-                    </a>
-                </strong>
-            </div>
-        </div>
-
-        <div class="proj-card">
-            <a href="heatherfloor_projectsheet.html">
-                <img src="sedum_images/finished_1.JPEG" alt="Dance floor">
-            </a>
-
-            <div class="proj-content">
-                <strong>
-                    <a href="heatherfloor_projectsheet.html" style="text-decoration:none; color:inherit;">
-                        Custom Dance Floor
-                    </a>
-                </strong>
-
-               
-            </div>
-        </div>
-
-        <div class="proj-card">
-            <a href="heatherbar_projectsheet.html">
-                <img src="sedum_images/heather1.jpg" alt="Kitchen and bar">
-            </a>
-
-            <div class="proj-content">
-                <strong>
-                    <a href="heatherbar_projectsheet.html" style="text-decoration:none; color:inherit;">
-                        Saloon-Style Kitchen and Bar
-                    </a>
-                </strong>
-
-                
-            </div>
-        </div>
-    </div>
-</section>
-
 <section class="section survey">
 
     <div class="survey-box">
@@ -939,19 +1146,33 @@ function scrollToContact() {
 
 </section>
 
-<section id="contact" class="section">
+<section id="contact" class="section contact">
         <h2>Send us a message!</h2>
 
-        <form action="https://formsubmit.co/info@sedumsolutions.ca" method="POST">
-            <input type="hidden" name="_subject" value="New message from sedum solutions">
-            <input type="hidden" name="_captcha" value="false">
-            <input type="hidden" name="_next" value="https://sedumsolutions.ca">
-            <input type="text" name="name" placeholder="Your Name" required>
-            <input type="email" name="email" placeholder="Your Email" required>
-            <textarea name="message" placeholder="Your Message" required></textarea>
+        <div class="contact-grid">
+            <div class="contact-panel">
+                <form action="https://formsubmit.co/info@sedumsolutions.ca" method="POST">
+                    <input type="hidden" name="_subject" value="New message from sedum solutions">
+                    <input type="hidden" name="_captcha" value="true">
+                    <input type="hidden" name="_next" value="https://sedumsolutions.ca">
+                    <input type="text" name="name" placeholder="Your Name" required>
+                    <input type="email" name="email" placeholder="Your Email" required>
+                    <textarea name="message" placeholder="Your Message" required></textarea>
 
-            <button type="submit">Send</button>
-        </form>
+                    
+                    <button type="submit">Send</button>
+                </form>
+            </div>
+
+            <div class="contact-panel contact-details">
+                <h3>Let's talk about what's possible.</h3>
+                <p>Share whatever details you have so far. You don't need to have every decision figured out before reaching out.</p>
+                <br>
+                <p><strong>Serving:</strong><br>Halifax Regional Municipality and surrounding communities.</p>
+                <br>
+                <p><strong>What happens next?</strong><br>We'll review your message and follow up to learn more about the project and discuss next steps.</p>
+            </div>
+        </div>
     </section>
 
 <section class="section banner-section">
@@ -982,6 +1203,51 @@ document.addEventListener("DOMContentLoaded", () => {
         observer.observe(fade);
     });
 
+});
+</script>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const categoryButtons = document.querySelectorAll(".project-category[data-filter]");
+    const projectCards = document.querySelectorAll("#projects .proj-card");
+    const heading = document.getElementById("project-list-heading");
+    const count = document.getElementById("project-count");
+    const showAllButton = document.getElementById("show-all-projects");
+
+    const categoryNames = {
+        decking: "Decking",
+        roofing: "Roofing",
+        landscape: "Landscape",
+        structures: "Structures",
+        interior: "Interior"
+    };
+
+    function filterProjects(category) {
+        let visibleCount = 0;
+
+        projectCards.forEach(card => {
+            const show = !category || card.dataset.category === category;
+            card.hidden = !show;
+            if (show) visibleCount++;
+        });
+
+        categoryButtons.forEach(button => {
+            const active = button.dataset.filter === category;
+            button.classList.toggle("active", active);
+            button.setAttribute("aria-pressed", String(active));
+        });
+
+        heading.textContent = category ? categoryNames[category] + " Projects" : "All Projects";
+        count.textContent = visibleCount + (visibleCount === 1 ? " project" : " projects");
+    }
+
+    categoryButtons.forEach(button => {
+        button.addEventListener("click", () => filterProjects(button.dataset.filter));
+    });
+
+    showAllButton.addEventListener("click", () => filterProjects(null));
+    filterProjects("decking");
 });
 </script>
 
