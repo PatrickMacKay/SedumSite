@@ -922,6 +922,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
 });
 </script>
+<script>
+document.querySelector('#contact form').addEventListener('submit', function () {
+    const button = this.querySelector('button[type="submit"]');
 
+    button.textContent = 'Sending your message...';
+    button.disabled = true;
+    button.style.opacity = '0.6';
+    button.style.cursor = 'wait';
+});
+</script>
 </body>
 </html>
