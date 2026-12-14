@@ -883,7 +883,6 @@ function scrollToContact() {
         <form action="https://formsubmit.co/info@sedumsolutions.ca" method="POST">
             <input type="hidden" name="_subject" value="New message from sedum solutions">
             <input type="hidden" name="_captcha" value="false">
-            <input type="hidden" name="_next" value="https://sedumsolutions.ca/thank_you.html">
             <input type="text" name="name" placeholder="Your Name" required>
             <input type="email" name="email" placeholder="Your Email" required>
             <textarea name="message" placeholder="Your Message" required></textarea>
@@ -925,6 +924,13 @@ document.addEventListener("DOMContentLoaded", () => {
 <script>
 document.querySelector('#contact form').addEventListener('submit', function () {
     const button = this.querySelector('button[type="submit"]');
+
+    // Track a valid form submission attempt without delaying navigation.
+    if (typeof gtag === 'function') {
+        gtag('event', 'generate_lead', {
+            send_to: 'G-K3VD4QBLHH'
+        });
+    }
 
     button.textContent = 'Sending your message...';
     button.disabled = true;
