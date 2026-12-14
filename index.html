@@ -506,7 +506,23 @@ button:hover {
 
     
 }
+
+.phone-link {
+    color: #2F2621;
+    text-decoration: underline;
+    font-size: 14px;
+}
+.navbar .phone-link { margin: 0; }
+.contact-phone { margin-bottom: 20px; }
 </style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-K3VD4QBLHH"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-K3VD4QBLHH');
+</script>
 </head>
 
 <script>
@@ -541,6 +557,7 @@ function scrollToContact() {
             <a href="#services">Services</a>
             <a href="#contact">Contact</a>
         </nav>
+        <a class="phone-link" href="tel:+19024890803">902-489-0803</a>
     </div>
 </header>
 
@@ -560,6 +577,7 @@ function scrollToContact() {
         <a href="#services">Services</a>
         <a href="#projects">Recent Projects</a>
         <a href="#contact">Contact Us</a>
+        <a class="phone-link" href="tel:+19024890803">902-489-0803</a>
     </div>
 </div>
 
@@ -631,7 +649,7 @@ function scrollToContact() {
     <h2>Services</h2>
 
     <p>
-        Welcome to your one-stop shop for all of your project needs. We are here to help you navigate the maze of permitting, 
+        Welcome to your one-stop shop for all of your project needs in Nova Scotia. We are here to help you navigate the maze of permitting, 
         locating and sourcing materials and land, and designing and building your life-focused future. From small weekend projects
         to large scale renovations and builds, you can trust us and our team of experts to find you a sustainable solution, without breaking the bank.
     </p>
@@ -860,11 +878,12 @@ function scrollToContact() {
 
 <section id="contact" class="section">
         <h2>Send us a message!</h2>
+        <p class="contact-phone">Call us: <a class="phone-link" href="tel:+19024890803">902-489-0803</a></p>
 
         <form action="https://formsubmit.co/info@sedumsolutions.ca" method="POST">
             <input type="hidden" name="_subject" value="New message from sedum solutions">
             <input type="hidden" name="_captcha" value="false">
-            <input type="hidden" name="_next" value="https://sedumsolutions.ca">
+            <input type="hidden" name="_next" value="https://sedumsolutions.ca/thank_you.html">
             <input type="text" name="name" placeholder="Your Name" required>
             <input type="email" name="email" placeholder="Your Email" required>
             <textarea name="message" placeholder="Your Message" required></textarea>
